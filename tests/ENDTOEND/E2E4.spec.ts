@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 // 1. Use installed Google Chrome
-test.use({ channel: 'chrome' });
+test.use(process.env.CI ? {} : { channel: 'chrome' });
 
 test('Login, save to wishlist, move to cart, and complete online payment', async ({ page }) => {
   test.setTimeout(120000);
