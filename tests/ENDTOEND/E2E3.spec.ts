@@ -39,8 +39,10 @@ test('Guest add to cart, sign in at checkout, and complete online payment', asyn
   await expect(page.getByText(/Agri- Drone/i).first()).toBeVisible({ timeout: 15000 });
 
   // 10. Click the checkout button (if still on Cart page after sign-in)
+  const addNewAddressBtn = page.getByRole('button', { name: /Add New Address/i });
   const checkoutBtn = page.getByRole('button', { name: /Proceed to Checkout/i });
-  if (await checkoutBtn.isVisible().catch(() => false)) {
+  await expect(addNewAddressBtn.or(checkoutBtn)).toBeVisible({ timeout: 15000 });
+  if (await checkoutBtn.isVisible()) {
     await checkoutBtn.click();
   }
 

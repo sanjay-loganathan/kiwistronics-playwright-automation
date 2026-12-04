@@ -18,10 +18,11 @@ test('Launch browser', async ({ page }) => {
     });
 
       await page.locator('#kwModalEmailInput')
-        .fill('sanjay.lr02@gmail.com');
-    await page.locator('#kwModalPasswordInput').fill('Sanjay@123');
+        .fill('tvkwarriors42@gmail.com');
+    await page.locator('#kwModalPasswordInput').fill('prakatheesh123');
 
     await page.locator('#kwModalSubmitBtn').click();
+    await page.locator('#kwModalEmailInput').waitFor({ state: 'hidden', timeout: 15000 });
 
     await page.locator('#kwHeaderAccountBtn').click();
         
